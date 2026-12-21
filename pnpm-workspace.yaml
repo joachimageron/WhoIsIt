@@ -31,6 +31,7 @@ minimumReleaseAgeExclude:
 - nodemailer@10.6.10
 - typescript-eslint@8.77.0
 overrides:
+  parse5@7: 8.1.1
   postcss@<8.5.23: ^8.5.23
   nanoid@3: ^3.3.18
   sharp@<0.35.5: ^0.35.5
