@@ -4,7 +4,7 @@
 FROM node:24-alpine AS builder
 
 # Install pnpm
-RUN npm install -g pnpm@10.20.0
+RUN npm install -g pnpm@10.34.10
 
 WORKDIR /app
 
@@ -32,7 +32,7 @@ RUN pnpm --filter @whois-it/backend... install --frozen-lockfile && \
 FROM node:24-alpine AS production
 
 # Install pnpm
-RUN npm install -g pnpm@10.20.0
+RUN npm install -g pnpm@10.34.10
 
 WORKDIR /app
 

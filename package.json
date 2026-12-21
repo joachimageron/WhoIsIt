@@ -2,7 +2,7 @@
   "name": "whois-it",
   "private": true,
   "version": "0.1.0",
-  "packageManager": "pnpm@10.20.0",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "dev": "pnpm -r --parallel dev",
     "dev:frontend": "pnpm --filter @whois-it/frontend dev",
@@ -29,10 +29,10 @@
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.6.2",
-    "@heroui/checkbox": "^2.3.27",
-    "@iconify/react": "^6.0.2",
-    "@types/negotiator": "^0.6.4",
-    "negotiator": "^1.0.0",
+    "@heroui/checkbox": "^2.3.32",
+    "@iconify/react": "^6.0.5",
+    "@types/negotiator": "^0.6.5",
+    "negotiator": "^1.1.0",
     "server-only": "^0.0.1"
   },
   "pnpm": {
