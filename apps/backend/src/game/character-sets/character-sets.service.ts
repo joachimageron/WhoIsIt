@@ -16,7 +16,7 @@ export class CharacterSetsService {
 
   async findAll(): Promise<CharacterSetResponseDto[]> {
     const characterSets = await this.characterSetRepository.find({
-      relations: ['characters'],
+      relations: { characters: true },
       order: { isDefault: 'DESC', name: 'ASC' },
     });
 
@@ -35,7 +35,7 @@ export class CharacterSetsService {
   async findOne(id: string): Promise<CharacterSetResponseDto> {
     const characterSet = await this.characterSetRepository.findOne({
       where: { id },
-      relations: ['characters'],
+      relations: { characters: true },
     });
 
     if (!characterSet) {

@@ -84,7 +84,7 @@ describe('CharacterSetsService', () => {
       });
       expect(result[1].characterCount).toBe(2);
       expect(mockCharacterSetRepository.find).toHaveBeenCalledWith({
-        relations: ['characters'],
+        relations: { characters: true },
         order: { isDefault: 'DESC', name: 'ASC' },
       });
     });
@@ -119,7 +119,7 @@ describe('CharacterSetsService', () => {
 
       // Verify the repository was called with correct order
       expect(mockCharacterSetRepository.find).toHaveBeenCalledWith({
-        relations: ['characters'],
+        relations: { characters: true },
         order: { isDefault: 'DESC', name: 'ASC' },
       });
     });
@@ -205,7 +205,7 @@ describe('CharacterSetsService', () => {
       });
       expect(mockCharacterSetRepository.findOne).toHaveBeenCalledWith({
         where: { id: setId },
-        relations: ['characters'],
+        relations: { characters: true },
       });
     });
 

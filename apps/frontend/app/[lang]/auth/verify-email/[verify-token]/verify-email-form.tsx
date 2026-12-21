@@ -19,15 +19,14 @@ interface VerifyEmailFormProps {
 export function VerifyEmailForm({ dict, lang, token }: VerifyEmailFormProps) {
   const router = useRouter();
 
-  const [status, setStatus] = useState<
-    "loading" | "success" | "error" | "invalid"
-  >("loading");
+  const [result, setStatus] = useState<"loading" | "success" | "error">(
+    "loading",
+  );
+  const status = token ? result : "invalid";
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!token) {
-      setStatus("invalid");
-
       return;
     }
 

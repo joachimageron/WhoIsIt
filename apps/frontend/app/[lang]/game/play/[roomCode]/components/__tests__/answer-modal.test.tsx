@@ -1,6 +1,6 @@
 import type { QuestionResponse } from "@whois-it/contracts";
 
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { AnswerModal } from "../answer-modal";
@@ -216,11 +216,11 @@ describe("AnswerModal", () => {
 
   it("shows submitting state while submitting", async () => {
     const user = userEvent.setup();
-    const mockOnSubmitAnswer = jest
-      .fn()
-      .mockImplementation(
-        () => new Promise((resolve) => setTimeout(resolve, 100)),
-      );
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const mockOnSubmitAnswer = jest.fn().mockReturnValue(pending);
 
     render(
       <AnswerModal {...defaultProps} onSubmitAnswer={mockOnSubmitAnswer} />,
@@ -232,18 +232,20 @@ describe("AnswerModal", () => {
 
     expect(screen.getByText("Submitting...")).toBeInTheDocument();
 
-    await waitFor(() => {
-      expect(mockOnSubmitAnswer).toHaveBeenCalled();
+    expect(mockOnSubmitAnswer).toHaveBeenCalled();
+    await act(async () => {
+      finish();
+      await pending;
     });
   });
 
   it("disables inputs while submitting", async () => {
     const user = userEvent.setup();
-    const mockOnSubmitAnswer = jest
-      .fn()
-      .mockImplementation(
-        () => new Promise((resolve) => setTimeout(resolve, 100)),
-      );
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const mockOnSubmitAnswer = jest.fn().mockReturnValue(pending);
 
     render(
       <AnswerModal {...defaultProps} onSubmitAnswer={mockOnSubmitAnswer} />,
@@ -263,8 +265,10 @@ describe("AnswerModal", () => {
 
     expect(cancelButton).toBeDisabled();
 
-    await waitFor(() => {
-      expect(mockOnSubmitAnswer).toHaveBeenCalled();
+    expect(mockOnSubmitAnswer).toHaveBeenCalled();
+    await act(async () => {
+      finish();
+      await pending;
     });
   });
 

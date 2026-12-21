@@ -2,8 +2,7 @@
 
 import type { Dictionary } from "@/dictionaries";
 
-import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import React from "react";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Card } from "@heroui/card";
@@ -23,8 +22,7 @@ interface ProfileFormProps {
   lang: string;
 }
 
-export function ProfileForm({ dict, lang }: ProfileFormProps) {
-  const router = useRouter();
+export function ProfileForm({ dict }: ProfileFormProps) {
   const { user, setUser, isAuthenticated } = useAuthStore();
   const [isLoadingProfile, setIsLoadingProfile] = React.useState(false);
   const [isLoadingPassword, setIsLoadingPassword] = React.useState(false);
@@ -35,11 +33,18 @@ export function ProfileForm({ dict, lang }: ProfileFormProps) {
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
     React.useState(false);
 
-  const [profileData, setProfileData] = React.useState({
-    username: "",
-    email: "",
-    avatarUrl: "",
-  });
+  const [draft, setDraft] = React.useState<{
+    owner: typeof user;
+    fields: { username: string; email: string; avatarUrl: string };
+  } | null>(null);
+  const profileData =
+    draft && draft.owner === user
+      ? draft.fields
+      : {
+          username: user?.username || "",
+          email: user?.email || "",
+          avatarUrl: user?.avatarUrl || "",
+        };
 
   const [passwordData, setPasswordData] = React.useState({
     currentPassword: "",
@@ -47,21 +52,10 @@ export function ProfileForm({ dict, lang }: ProfileFormProps) {
     confirmPassword: "",
   });
 
-  // Initialize form with user data
-  useEffect(() => {
-    if (user) {
-      setProfileData({
-        username: user.username || "",
-        email: user.email || "",
-        avatarUrl: user.avatarUrl || "",
-      });
-    }
-  }, [user, isAuthenticated, router, lang]);
-
   const handleProfileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
-    setProfileData((prev) => ({ ...prev, [name]: value }));
+    setDraft({ owner: user, fields: { ...profileData, [name]: value } });
   };
 
   const handlePasswordInputChange = (

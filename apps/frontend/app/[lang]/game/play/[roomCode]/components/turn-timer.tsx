@@ -13,19 +13,19 @@ interface TurnTimerProps {
   isMyTurn: boolean;
 }
 
-export function TurnTimer({
-  dict,
-  turnTimerSeconds,
-  isMyTurn,
-}: TurnTimerProps) {
+export function TurnTimer(props: TurnTimerProps) {
+  return (
+    <Countdown
+      key={String(props.isMyTurn) + ":" + props.turnTimerSeconds}
+      {...props}
+    />
+  );
+}
+
+function Countdown({ dict, turnTimerSeconds }: TurnTimerProps) {
   const [remainingSeconds, setRemainingSeconds] = useState<number | null>(
     turnTimerSeconds,
   );
-
-  useEffect(() => {
-    // Reset timer when turn changes or timer value changes
-    setRemainingSeconds(turnTimerSeconds);
-  }, [turnTimerSeconds, isMyTurn]);
 
   useEffect(() => {
     if (remainingSeconds === null || remainingSeconds <= 0) {

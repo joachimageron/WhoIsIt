@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { useAuth } from "@/lib/hooks/use-auth";
@@ -27,57 +27,20 @@ export function RouteGuard({
 }: RouteGuardProps) {
   const { user, isAuthenticated, isGuest, isLoading } = useAuth();
   const router = useRouter();
-  const [isAuthorized, setIsAuthorized] = useState(false);
+  const shouldRedirect =
+    (requireAuth && !isAuthenticated) || (!allowGuest && isGuest);
+  const isAuthorized = !shouldRedirect && (!!user || !requireAuth);
 
   useEffect(() => {
-    if (isLoading) {
-      return;
+    if (!isLoading && shouldRedirect) {
+      const redirect = redirectTo || "/auth/login";
+
+      router.push(
+        `${redirect}?returnUrl=${encodeURIComponent(window.location.pathname)}`,
+      );
     }
+  }, [isLoading, shouldRedirect, redirectTo, router]);
 
-    // Check authorization based on requirements
-    const checkAuth = () => {
-      // If require auth and user is not authenticated, deny access
-      if (requireAuth && !isAuthenticated) {
-        const redirect = redirectTo || "/auth/login";
-        const currentPath = window.location.pathname;
-        const redirectUrl = `${redirect}?returnUrl=${encodeURIComponent(currentPath)}`;
-
-        router.push(redirectUrl);
-
-        return false;
-      }
-
-      // If guest is not allowed and user is guest, deny access
-      if (!allowGuest && isGuest) {
-        const redirect = redirectTo || "/auth/login";
-        const currentPath = window.location.pathname;
-        const redirectUrl = `${redirect}?returnUrl=${encodeURIComponent(currentPath)}`;
-
-        router.push(redirectUrl);
-
-        return false;
-      }
-
-      // User is authorized if they have any user (authenticated or guest when allowed)
-      // or if no authentication is required
-      return !!user || !requireAuth;
-    };
-
-    const authorized = checkAuth();
-
-    setIsAuthorized(authorized);
-  }, [
-    user,
-    isAuthenticated,
-    isGuest,
-    isLoading,
-    requireAuth,
-    allowGuest,
-    redirectTo,
-    router,
-  ]);
-
-  // Show loading state while checking auth
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">

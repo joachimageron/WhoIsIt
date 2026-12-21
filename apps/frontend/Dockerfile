@@ -3,7 +3,7 @@
 # ============================================
 FROM node:24-alpine AS builder
 
-RUN npm install -g pnpm@10.34.10
+RUN npm install -g pnpm@12.30.1
 
 WORKDIR /app
 

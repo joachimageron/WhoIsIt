@@ -1,18 +1,15 @@
 services:
   # PostgreSQL Database (Isolée)
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     pull_policy: missing
     container_name: whoisit-postgres-prod
     environment:
-      # Postgres 18+ stocke par défaut dans /var/lib/postgresql/18/docker :
-      # on force PGDATA pour que les données restent dans le volume nommé
-      PGDATA: /var/lib/postgresql/data
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
       POSTGRES_DB: ${DB_NAME:-whois_it}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data-pg19:/var/lib/postgresql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}" ]
       interval: 10s
@@ -112,7 +109,7 @@ services:
     restart: unless-stopped
 
 volumes:
-  postgres_data:
+  postgres_data-pg19:
     driver: local
 
 networks:

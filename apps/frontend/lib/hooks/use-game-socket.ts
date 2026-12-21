@@ -14,16 +14,14 @@ import type {
   SocketGameOverEvent,
 } from "@whois-it/contracts";
 
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useState } from "react";
 
 import { getSocket, disconnectSocket } from "@/lib/socket";
 
 export const useGameSocket = () => {
-  const socketRef = useRef(getSocket());
+  const [socket] = useState(getSocket);
 
   useEffect(() => {
-    const socket = socketRef.current;
-
     if (!socket.connected) {
       socket.connect();
     }
@@ -31,130 +29,133 @@ export const useGameSocket = () => {
     return () => {
       disconnectSocket();
     };
-  }, []);
+  }, [socket]);
 
   const joinRoom = useCallback(
     (data: SocketJoinRoomRequest): Promise<SocketJoinRoomResponse> => {
       return new Promise((resolve) => {
-        socketRef.current.emit("joinRoom", data, (response) => {
+        socket.emit("joinRoom", data, (response) => {
           resolve(response);
         });
       });
     },
-    [],
+    [socket],
   );
 
-  const leaveRoom = useCallback((data: SocketLeaveRoomRequest) => {
-    return new Promise((resolve) => {
-      socketRef.current.emit("leaveRoom", data, (response) => {
-        resolve(response);
+  const leaveRoom = useCallback(
+    (data: SocketLeaveRoomRequest) => {
+      return new Promise((resolve) => {
+        socket.emit("leaveRoom", data, (response) => {
+          resolve(response);
+        });
       });
-    });
-  }, []);
+    },
+    [socket],
+  );
 
   const updatePlayerReady = useCallback(
     (
       data: SocketUpdatePlayerReadyRequest,
     ): Promise<SocketUpdatePlayerReadyResponse> => {
       return new Promise((resolve) => {
-        socketRef.current.emit("updatePlayerReady", data, (response) => {
+        socket.emit("updatePlayerReady", data, (response) => {
           resolve(response);
         });
       });
     },
-    [],
+    [socket],
   );
 
   const onLobbyUpdate = useCallback(
     (callback: (lobby: GameLobbyResponse) => void) => {
-      socketRef.current.on("lobbyUpdate", callback);
+      socket.on("lobbyUpdate", callback);
 
       return () => {
-        socketRef.current.off("lobbyUpdate", callback);
+        socket.off("lobbyUpdate", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onPlayerJoined = useCallback(
     (callback: (event: SocketPlayerJoinedEvent) => void) => {
-      socketRef.current.on("playerJoined", callback);
+      socket.on("playerJoined", callback);
 
       return () => {
-        socketRef.current.off("playerJoined", callback);
+        socket.off("playerJoined", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onPlayerLeft = useCallback(
     (callback: (event: SocketPlayerLeftEvent) => void) => {
-      socketRef.current.on("playerLeft", callback);
+      socket.on("playerLeft", callback);
 
       return () => {
-        socketRef.current.off("playerLeft", callback);
+        socket.off("playerLeft", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onGameStarted = useCallback(
     (callback: (event: SocketGameStartedEvent) => void) => {
-      socketRef.current.on("gameStarted", callback);
+      socket.on("gameStarted", callback);
 
       return () => {
-        socketRef.current.off("gameStarted", callback);
+        socket.off("gameStarted", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onQuestionAsked = useCallback(
     (callback: (event: SocketQuestionAskedEvent) => void) => {
-      socketRef.current.on("questionAsked", callback);
+      socket.on("questionAsked", callback);
 
       return () => {
-        socketRef.current.off("questionAsked", callback);
+        socket.off("questionAsked", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onAnswerSubmitted = useCallback(
     (callback: (event: SocketAnswerSubmittedEvent) => void) => {
-      socketRef.current.on("answerSubmitted", callback);
+      socket.on("answerSubmitted", callback);
 
       return () => {
-        socketRef.current.off("answerSubmitted", callback);
+        socket.off("answerSubmitted", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onGuessResult = useCallback(
     (callback: (event: SocketGuessResultEvent) => void) => {
-      socketRef.current.on("guessResult", callback);
+      socket.on("guessResult", callback);
 
       return () => {
-        socketRef.current.off("guessResult", callback);
+        socket.off("guessResult", callback);
       };
     },
-    [],
+    [socket],
   );
 
   const onGameOver = useCallback(
     (callback: (event: SocketGameOverEvent) => void) => {
-      socketRef.current.on("gameOver", callback);
+      socket.on("gameOver", callback);
 
       return () => {
-        socketRef.current.off("gameOver", callback);
+        socket.off("gameOver", callback);
       };
     },
-    [],
+    [socket],
   );
 
   return {
-    socket: socketRef.current,
+    socket,
     joinRoom,
     leaveRoom,
     updatePlayerReady,

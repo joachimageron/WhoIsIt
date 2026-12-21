@@ -1,11 +1,44 @@
 packages:
-  - apps/*
-  - packages/*
-
-onlyBuiltDependencies:
-  - '@heroui/shared-utils'
-  - '@nestjs/core'
-  - '@tailwindcss/oxide'
-  - bcrypt
-  - sharp
-  - unrs-resolver
+- apps/*
+- packages/*
+allowBuilds:
+  '@parcel/watcher': false
+  '@heroui/shared-utils': true
+  '@nestjs/core': true
+  '@tailwindcss/oxide': true
+  bcrypt: true
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+- '@nestjs/common@12.7.4'
+- '@nestjs/core@12.7.4'
+- '@nestjs/platform-express@12.7.4'
+- '@nestjs/platform-socket.io@12.7.4'
+- '@nestjs/testing@12.7.4'
+- '@nestjs/websockets@12.7.4'
+- '@typescript-eslint/eslint-plugin@8.77.0'
+- '@typescript-eslint/parser@8.77.0'
+- '@typescript-eslint/project-service@8.77.0'
+- '@typescript-eslint/scope-manager@8.77.0'
+- '@typescript-eslint/tsconfig-utils@8.77.0'
+- '@typescript-eslint/type-utils@8.77.0'
+- '@typescript-eslint/types@8.77.0'
+- '@typescript-eslint/typescript-estree@8.77.0'
+- '@typescript-eslint/utils@8.77.0'
+- '@typescript-eslint/visitor-keys@8.77.0'
+- magic-string@1.5.2
+- minimatch@11.0.20
+- nodemailer@10.6.10
+- typescript-eslint@8.77.0
+overrides:
+  postcss@<8.5.23: ^8.5.23
+  nanoid@3: ^3.3.18
+  sharp@<0.35.5: ^0.35.5
+  ws@8: ^8.23.0
+  source-map-js@<1.2.2: ^1.2.2
+  socket.io-parser@<4.2.7: ^4.2.7
+  minimatch@3: ^3.1.4
+  minimatch@9 || 10 || 11: 11.0.20
+  glob@10 || 13: 14.0.9
+  css-what@6 || 7: 8.1.0
+  brace-expansion@1: ^1.1.21
