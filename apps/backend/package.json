@@ -94,8 +94,9 @@
     ],
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
+    "transformIgnorePatterns": ["/node_modules/(?!\\.pnpm/|css-what/)"],
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.(t|j)s$": ["ts-jest", { "tsconfig": { "allowJs": true } }]
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s",
